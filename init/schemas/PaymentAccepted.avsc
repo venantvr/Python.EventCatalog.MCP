@@ -1,0 +1,8 @@
+{
+  "type": "record", "name": "PaymentAccepted", "namespace": "store.payment",
+  "doc": "The bank confirmed the payment.",
+  "fields": [
+    {"name": "order_number", "type": "string"},
+    {"name": "amount_cents", "type": "long"}
+  ]
+}

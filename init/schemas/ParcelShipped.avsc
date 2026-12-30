@@ -1,0 +1,8 @@
+{
+  "type": "record", "name": "ParcelShipped", "namespace": "store.shipping",
+  "doc": "The parcel left the warehouse.",
+  "fields": [
+    {"name": "order_number", "type": "string"},
+    {"name": "tracking", "type": "string", "doc": "Carrier tracking number"}
+  ]
+}

@@ -1,0 +1,24 @@
+services:
+  redpanda: # Kafka-compatible broker with a built-in Schema Registry; no port opened on the machine
+    image: redpandadata/redpanda:v24.3.1
+    container_name: store-events
+    command: redpanda start --mode dev-container --smp 1 --memory 512M --schema-registry-addr 0.0.0.0:8081
+
+  init: # registers the schemas once, then stops
+    image: redpandadata/redpanda:v24.3.1
+    depends_on: [redpanda]
+    entrypoint: ["bash", "/init/register.sh"]
+    volumes:
+      - ./init:/init:ro
+
+  registry-ro: # the only way in: read-only access is enforced here, not in the prompt
+    image: nginx:1.27-alpine
+    container_name: store-events-ro
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:18081:80"
+    volumes:
+      - ./init/nginx-ro.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./init/asyncapi:/usr/share/nginx/html/asyncapi:ro

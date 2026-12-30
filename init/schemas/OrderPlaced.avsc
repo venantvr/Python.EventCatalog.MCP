@@ -1,0 +1,9 @@
+{
+  "type": "record", "name": "OrderPlaced", "namespace": "store.sales",
+  "doc": "A customer confirmed their cart. A past business fact, never modified.",
+  "fields": [
+    {"name": "number", "type": "string", "doc": "Order number"},
+    {"name": "amount_cents", "type": "long", "doc": "Amount including tax, in cents"},
+    {"name": "customer_email", "type": "string", "doc": "[PERSONAL] Contact address"}
+  ]
+}

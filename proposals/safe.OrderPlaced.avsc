@@ -1,0 +1,10 @@
+{
+  "type": "record", "name": "OrderPlaced", "namespace": "store.sales",
+  "doc": "SAFE proposal: a field is added, with a default value.",
+  "fields": [
+    {"name": "number", "type": "string"},
+    {"name": "amount_cents", "type": "long"},
+    {"name": "customer_email", "type": "string"},
+    {"name": "channel", "type": "string", "default": "web"}
+  ]
+}

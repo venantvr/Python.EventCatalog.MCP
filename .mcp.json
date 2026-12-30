@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "store-events-ro": {
+      "command": "./.venv/bin/python",
+      "args": [
+        "mcp_events_ro.py"
+      ],
+      "env": {
+        "REGISTRY_URL": "http://127.0.0.1:18081"
+      }
+    }
+  }
+}

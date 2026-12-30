@@ -1,0 +1,9 @@
+{
+  "type": "record", "name": "OrderPlaced", "namespace": "store.sales",
+  "doc": "BREAKING proposal: amount_cents is renamed to total_cents.",
+  "fields": [
+    {"name": "number", "type": "string"},
+    {"name": "total_cents", "type": "long"},
+    {"name": "customer_email", "type": "string"}
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "sales",
+    "version": "1.0.0"
+  },
+  "channels": {
+    "OrderPlaced": {
+      "address": "store.OrderPlaced",
+      "messages": {
+        "OrderPlaced": {
+          "payload": {
+            "schemaFormat": "application/vnd.apache.avro;version=1.9.0",
+            "schema": {
+              "$ref": "/subjects/OrderPlaced/versions/latest/schema"
+            }
+          }
+        }
+      }
+    },
+    "PaymentAccepted": {
+      "address": "store.PaymentAccepted",
+      "messages": {
+        "PaymentAccepted": {
+          "payload": {
+            "schemaFormat": "application/vnd.apache.avro;version=1.9.0",
+            "schema": {
+              "$ref": "/subjects/PaymentAccepted/versions/latest/schema"
+            }
+          }
+        }
+      }
+    },
+    "ParcelShipped": {
+      "address": "store.ParcelShipped",
+      "messages": {
+        "ParcelShipped": {
+          "payload": {
+            "schemaFormat": "application/vnd.apache.avro;version=1.9.0",
+            "schema": {
+              "$ref": "/subjects/ParcelShipped/versions/latest/schema"
+            }
+          }
+        }
+      }
+    }
+  },
+  "operations": {
+    "publishOrderPlaced": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/OrderPlaced"
+      }
+    },
+    "receivePaymentAccepted": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/PaymentAccepted"
+      }
+    },
+    "receiveParcelShipped": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/ParcelShipped"
+      }
+    }
+  }
+}
